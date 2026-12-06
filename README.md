@@ -20,6 +20,18 @@ data/       dados locais (não versionados)
 docs/       decisões e diagramas
 ```
 
+## Como rodar (até aqui)
+
+Pré-requisito: Docker com Docker Compose.
+
+```bash
+cp .env.example .env        # preencha POSTGRES_PASSWORD
+docker compose up -d        # sobe o Postgres e cria as tabelas na primeira vez
+docker compose exec db psql -U radar -d radar -c '\dt'   # lista as tabelas
+```
+
+Os scripts em `backend/sql/init/` rodam só quando o volume do banco é criado. Para recriar do zero: `docker compose down -v && docker compose up -d`.
+
 ## Licença
 
 MIT
