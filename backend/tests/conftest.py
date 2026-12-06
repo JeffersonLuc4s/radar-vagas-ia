@@ -20,9 +20,9 @@ def db_conn():
         pytest.skip("DATABASE_URL not set: start Postgres with docker compose")
     import psycopg
 
-    conn = psycopg.connect(url)
-    try:
-        yield conn
-    finally:
-        conn.rollback()
-        conn.close()
+    with psycopg.connect(url) as conn:
+        # Outer transaction that is always rolled back. Code under test that
+        # opens conn.transaction() gets a savepoint inside it, so nothing is
+        # ever committed to the database.
+        with conn.transaction(force_rollback=True):
+            yield conn
