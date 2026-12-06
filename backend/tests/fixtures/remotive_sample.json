@@ -1,0 +1,37 @@
+{
+  "0-legal-notice": "Remotive API Legal Notice",
+  "job-count": 3,
+  "jobs": [
+    {
+      "id": 1001,
+      "url": "https://remotive.com/remote-jobs/data/junior-data-engineer-1001",
+      "title": "  Junior Data Engineer ",
+      "company_name": "Acme Data",
+      "company_logo": "https://remotive.com/job/1001/logo",
+      "category": "Data",
+      "job_type": "full_time",
+      "publication_date": "2026-12-01T10:23:26",
+      "candidate_required_location": "Brazil",
+      "salary": "$30,000 - $40,000",
+      "description": "<p>We need <strong>Python</strong> &amp; SQL.</p><ul><li>Airflow</li><li>dbt</li></ul>"
+    },
+    {
+      "id": 1002,
+      "url": "https://remotive.com/remote-jobs/software-dev/ml-engineer-1002",
+      "title": "ML Engineer",
+      "company_name": "",
+      "category": "Software Development",
+      "publication_date": "",
+      "candidate_required_location": "Worldwide",
+      "description": "<div>PyTorch, English fluent.</div>"
+    },
+    {
+      "id": 1003,
+      "url": "not a url",
+      "title": "Broken posting",
+      "company_name": "Nobody",
+      "publication_date": "2026-12-01T00:00:00",
+      "description": "<p>Missing a valid URL</p>"
+    }
+  ]
+}
