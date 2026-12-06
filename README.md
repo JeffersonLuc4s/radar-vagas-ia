@@ -37,10 +37,15 @@ cd backend
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -e ".[dev]"
 python -m app.collect        # baixa as vagas da Remotive e salva as novas
+python -m app.extract --limit 20   # envia ao Claude Haiku só as vagas ainda não processadas
 pytest                       # testes (os de banco rodam se DATABASE_URL estiver definido)
 ```
 
 Os scripts em `backend/sql/init/` rodam só quando o volume do banco é criado. Para recriar do zero: `docker compose down -v && docker compose up -d`.
+
+## Extração com LLM
+
+Cada vaga é enviada ao Claude Haiku 5.5, que responde num JSON validado com Pydantic (nível, modalidade, inglês, salário, habilidades). O resultado fica na tabela `extractions`, cuja chave é o hash do conteúdo: uma vaga já processada nunca é enviada de novo, nem se reaparecer em outra fonte. Precisa de `ANTHROPIC_API_KEY` no `.env`.
 
 ## Fontes de dados
 
